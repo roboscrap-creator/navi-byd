@@ -25,19 +25,43 @@ class KidsQuizEngine {
     val stories = listOf(
         KidsStory(
             "O Ursinho Curioso",
-            "Era uma vez um ursinho chamado Tico que adorava olhar as nuvens. Um dia, ele viu uma nuvem em formato de sorvete e chamou os amigos da floresta para imaginar sabores. Cada um escolheu o seu, e todos deram muitas risadas antes de voltarem para casa bem felizes."
+            "Era uma vez um ursinho chamado Tico que adorava olhar as nuvens no céu da floresta. Toda tarde ele deitava na grama verdinha e ficava imaginando formatos diferentes. Um dia, ele viu uma nuvem enorme em formato de sorvete de casquinha e correu para chamar os amigos: o esquilo, o passarinho e a raposinha. Cada um escolheu seu sabor favorito, de morango, chocolate ou baunilha, e todos deram muitas risadas antes de voltarem para casa bem felizes e com a barriga cheia de mel."
         ),
         KidsStory(
             "A Estrela Dorminhoca",
-            "Lá no alto do céu vivia uma estrelinha que sempre bocejava cedo. A Lua, muito carinhosa, cantou uma musiquinha baixinha e cobriu o céu com um cobertor azul escuro. Assim, a estrelinha piscou devagar e teve os sonhos mais doces da noite."
+            "Lá no alto do céu vivia uma estrelinha muito fofa chamada Lili, que sempre bocejava antes de todo mundo. Enquanto as outras estrelas gostavam de piscar a noite inteira, Lili só queria se enrolar no seu cobertor macio de nuvem. A Lua, que era muito carinhosa, começou a cantar uma musiquinha bem baixinha e cobriu o céu com um véu azul escuro cheio de brilhos. Assim, a estrelinha fechou os olhinhos devagar e teve os sonhos mais doces e tranquilos de toda a galáxia."
         ),
         KidsStory(
             "O Carrinho Azul",
-            "Um carrinho azul chamado Zuzu adorava passear pelas ruas da cidade. Todo dia ele acenava para os pássaros, parava no sinal vermelho para ajudar as pessoas a atravessarem e sempre voltava para a garagem feliz por ter ajudado todo mundo no caminho."
+            "Um carrinho azul muito simpático chamado Zuzu adorava passear pelas ruas da cidade logo cedo. Todo dia ele buzinava bem baixinho para dar bom dia aos pássaros, parava certinho no sinal vermelho para ajudar as famílias a atravessarem a faixa e sempre oferecia carona para o vento fresco da manhã. Quando o sol se punha, Zuzu voltava devagarinho para a garagem, limpinho e feliz, sabendo que tinha feito o dia de muita gente ainda mais alegre."
         ),
         KidsStory(
             "O Coelhinho e a Chuva",
-            "Quando começou a chover, o coelhinho Pipoca abriu seu guarda-chuva amarelo e foi pular nas poças d'água. Ele encontrou um patinho que também adorava chuva, e os dois brincaram de barquinho de folha até o sol voltar a brilhar no céu."
+            "Quando as primeiras gotinhas de chuva começaram a cair, o coelhinho Pipoca abriu seu guarda-chuva amarelo e saiu pulando pelas poças d'água no quintal. No caminho, ele encontrou um patinho todo animado que também adorava o som da chuva. Os dois pegaram folhas grandes de árvore e brincaram de fazer barquinhos navegarem pelo riacho. Quando o sol finalmente voltou a brilhar, um arco-íris gigante apareceu no céu para aplaudir a amizade deles."
+        ),
+        KidsStory(
+            "A Joaninha sem Pintinha",
+            "Uma pequena joaninha chamada Nina acordou certa manhã e percebeu que tinha perdido uma de suas pintinhas pretas. Ela voou pelo jardim perguntando para a formiga, para a abelha e para o caracol se alguém tinha visto a pintinha. Nenhum deles tinha achado, mas a borboleta deu uma ideia brilhante: usar uma gotinha de orvalho que refletia a luz do sol. Nina ficou tão feliz com seu novo brilho especial que voou dançando o dia inteiro."
+        ),
+        KidsStory(
+            "O Elefantinho que Queria Voar",
+            "Dudu era um elefantinho muito alegre que adorava observar os passarinhos voando alto. Um dia ele tentou balançar suas orelhas bem grandes para ver se saía do chão, mas acabou dando um pulinho engraçado e caindo sentado no feno fofinho. Sua mamãe riu com carinho e explicou que ele era forte para correr, brincar na água e dar os melhores abraços com a tromba. Dudu percebeu que não precisava voar para ser o elefantinho mais feliz da savana."
+        ),
+        KidsStory(
+            "O Trem da Alegria",
+            "Numa estação bem colorida vivia um trenzinho chamado Piuí. Ele não carregava coisas pesadas, só levava risadas, músicas e caixas de brinquedos para as crianças das cidades vizinhas. Quando o trem passava apitando pi-uí, todos acenavam das janelas e cantavam juntos. Ao final de cada viagem, o trenzinho descansava ouvindo o som dos grilos, já sonhando com a próxima aventura do dia seguinte."
+        ),
+        KidsStory(
+            "A Tartaruguinha Apressada",
+            "Filó era uma tartaruguinha diferente de todas as outras: ela sempre queria fazer tudo correndo. Um dia, apostou uma corrida até o pé de jabuticaba com os amigos da lagoa. No meio do caminho, quase tropeçou numa pedrinha e aprendeu que andar devagar permite enxergar as flores bonitas, sentir o cheirinho da grama e chegar ao destino com segurança. Desde então, Filó aproveita cada passinho sem nenhuma pressa."
+        ),
+        KidsStory(
+            "O Gatinho Músico",
+            "O gatinho Mingau tinha um talento secreto: ele adorava bater as patinhas em potes de plástico para fazer som de tambor. Logo o cachorro virou o cantor com seus uivos alegres e o passarinho fez a flauta com seus assobios. Juntos, eles formaram a banda do quintal e davam shows toda tarde de domingo, deixando o bairro inteiro sorrindo e batendo palmas no ritmo da música."
+        ),
+        KidsStory(
+            "A Borboleta Colorida",
+            "No alto de uma árvore vivia uma lagartinha curiosa que adorava provar folhas novinhas. Depois de dormir bastante dentro do seu casulo quentinho, ela acordou com duas asas lindas, cheias de azul, amarelo e cor-de-rosa. Voando bem alto sobre o jardim, a nova borboleta agradeceu ao sol e saiu visitando cada florzinha para espalhar cor e alegria por todo lado."
         )
     )
 
