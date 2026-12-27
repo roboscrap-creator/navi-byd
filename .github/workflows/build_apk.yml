@@ -27,6 +27,16 @@ jobs:
         with:
           gradle-version: 8.10.2
 
+      - name: Embutir modelo Vosk PT offline em assets/model-pt
+        run: |
+          mkdir -p app/src/main/assets
+          if [ ! -d "app/src/main/assets/model-pt" ]; then
+            curl -L -o /tmp/vosk-pt.zip https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip
+            unzip -q /tmp/vosk-pt.zip -d /tmp/
+            mv /tmp/vosk-model-small-pt-0.3 app/src/main/assets/model-pt
+            rm -f /tmp/vosk-pt.zip
+          fi
+
       - name: Build Debug APK (arm64-v8a)
         run: gradle assembleDebug --no-daemon
 

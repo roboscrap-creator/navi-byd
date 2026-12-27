@@ -80,6 +80,12 @@ class BydVehicleController(private val context: Context) {
         return try {
             val sm = Class.forName("android.os.ServiceManager")
             if (sm.getMethod("getService", String::class.java).invoke(null, "BYD_AUTO_SERVICE") == null) return false
+            // Tenta broadcast privilegiado via Shizuku caso ativo
+            if (ShizukuBridge.hasPermission()) {
+                val cmd = "am broadcast -a com.navi.byd.ACTION_BYD_FEATURE_SET --ei deviceType $dev --ei featureId $feat --ei value $v"
+                val (ok, _) = ShizukuBridge.exec(cmd)
+                if (ok) return true
+            }
             context.sendBroadcast(Intent("com.navi.byd.ACTION_BYD_FEATURE_SET").apply {
                 putExtra("deviceType", dev); putExtra("featureId", feat); putExtra("value", v)
             })
