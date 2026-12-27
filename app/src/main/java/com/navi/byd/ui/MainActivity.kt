@@ -111,7 +111,7 @@ class MainActivity : Activity() {
             "Abrir Porta-malas" to { router.route("abrir porta-malas") },
             "Girar Tela (H)" to { router.route("girar tela horizontal") },
             "Abrir Teto Solar" to { router.route("abrir teto solar") },
-            "Modo Infantil" to { router.route("modo infantil") }
+            "Modo Infantil" to { startActivity(Intent(this@MainActivity, KidsActivity::class.java)); "Abrindo Modo Infantil..." }
         )
 
         shortcuts.forEach { (label, action) ->
