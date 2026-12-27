@@ -43,7 +43,7 @@ class WakeWordService : Service(), RecognitionListener, TextToSpeech.OnInitListe
         val dir = File(filesDir, "vosk-model-small-pt-0.3")
         if (dir.exists()) Thread {
             try {
-                model = Model(dir.absolutePath)
+                model = Model(AssetModelCopier.copyIfNeeded(this, "model-pt").absolutePath)
                 speech = SpeechService(Recognizer(model, 16000f), 16000f).apply { startListening(this@WakeWordService) }
             } catch (e: Exception) { Log.e("NaviBYD", "Vosk erro", e) }
         }.start()
