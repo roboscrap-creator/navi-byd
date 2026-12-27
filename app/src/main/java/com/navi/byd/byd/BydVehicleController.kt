@@ -59,24 +59,35 @@ class BydVehicleController(private val context: Context) {
         return BydCommandResult(true, id, label, "$label → $modo (feature=$feat, val=$valRaw)", dev, feat, valRaw)
     }
 
-    private fun sendBinder(inv: JSONObject, v: Int): Boolean = try {
-        val sm = Class.forName("android.os.ServiceManager")
-        val b = sm.getMethod("getService", String::class.java).invoke(null, inv.optString("serviceName")) as? IBinder ?: return false
-        val d = Parcel.obtain(); val r = Parcel.obtain()
-        try {
-            d.writeInterfaceToken(inv.optString("interfaceDescriptor"))
-            d.writeInt(inv.optInt("commandCode", 0)); d.writeInt(v)
-            b.transact(inv.optInt("transactionCode", 1), d, r, 0); r.readException(); true
-        } finally { d.recycle(); r.recycle() }
-    } catch (_: Exception) { false }
+    private fun sendBinder(inv: JSONObject, v: Int): Boolean {
+        return try {
+            val sm = Class.forName("android.os.ServiceManager")
+            val b = sm.getMethod("getService", String::class.java).invoke(null, inv.optString("serviceName")) as? IBinder ?: return false
+            val d = Parcel.obtain(); val r = Parcel.obtain()
+            try {
+                d.writeInterfaceToken(inv.optString("interfaceDescriptor"))
+                d.writeInt(inv.optInt("commandCode", 0)); d.writeInt(v)
+                b.transact(inv.optInt("transactionCode", 1), d, r, 0); r.readException(); true
+            } finally {
+                d.recycle(); r.recycle()
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
 
-    private fun sendByd(dev: Int, feat: Int, v: Int): Boolean = try {
-        val sm = Class.forName("android.os.ServiceManager")
-        if (sm.getMethod("getService", String::class.java).invoke(null, "BYD_AUTO_SERVICE") == null) return false
-        context.sendBroadcast(Intent("com.navi.byd.ACTION_BYD_FEATURE_SET").apply {
-            putExtra("deviceType", dev); putExtra("featureId", feat); putExtra("value", v)
-        }); true
-    } catch (_: Exception) { false }
+    private fun sendByd(dev: Int, feat: Int, v: Int): Boolean {
+        return try {
+            val sm = Class.forName("android.os.ServiceManager")
+            if (sm.getMethod("getService", String::class.java).invoke(null, "BYD_AUTO_SERVICE") == null) return false
+            context.sendBroadcast(Intent("com.navi.byd.ACTION_BYD_FEATURE_SET").apply {
+                putExtra("deviceType", dev); putExtra("featureId", feat); putExtra("value", v)
+            })
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
 
     fun handleAcCommand(cmd: String): String {
         val t = Regex("(\\d{2})").find(cmd)?.groupValues?.getOrNull(1)?.toIntOrNull()
