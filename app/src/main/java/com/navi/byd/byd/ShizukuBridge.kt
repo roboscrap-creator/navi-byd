@@ -61,12 +61,6 @@ object ShizukuBridge {
         context.startActivity(intent)
     }
 
-    /**
-     * Exibe um diálogo guiado na abertura do app caso o Shizuku:
-     * 1) Não esteja instalado -> oferece botão para baixar.
-     * 2) Esteja instalado mas parado -> oferece botão para abrir e iniciar.
-     * 3) Esteja rodando mas sem permissão -> dispara o pedido de permissão.
-     */
     fun checkAndGuide(context: Context) {
         when {
             !isInstalled(context) -> {
@@ -91,13 +85,16 @@ object ShizukuBridge {
         }
     }
 
-    /**
-     * Executa um comando shell com privilégio de shell/ADB via Shizuku.
-     */
     fun exec(command: String): Pair<Boolean, String> {
         if (!hasPermission()) return false to "Shizuku sem permissão ou inativo"
         return try {
-            val process = Shizuku.newProcess(arrayOf("sh", "-c", command), null, null)
+            val method = Shizuku::class.java.getDeclaredMethod(
+                "newProcess",
+                Array<String>::class.java,
+                Array<String>::class.java,
+                String::class.java
+            ).apply { isAccessible = true }
+            val process = method.invoke(null, arrayOf("sh", "-c", command), null, null) as Process
             val out = BufferedReader(InputStreamReader(process.inputStream)).readText()
             val err = BufferedReader(InputStreamReader(process.errorStream)).readText()
             val code = process.waitFor()
