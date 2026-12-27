@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import com.navi.byd.byd.ShizukuBridge
 import android.view.Gravity
 import android.widget.Button
 import android.widget.EditText
@@ -143,6 +144,7 @@ class MainActivity : Activity() {
 
         val scroll = ScrollView(this).apply { addView(root) }
         setContentView(scroll)
+        ShizukuBridge.checkAndGuide(this)
     }
 
     private fun cardBg(fillHex: String, strokeHex: String) = GradientDrawable().apply {
