@@ -38,7 +38,13 @@ object ShizukuBridge {
     fun exec(command: String): Pair<Boolean, String> {
         if (!hasPermission()) return false to "Shizuku sem permissão ou inativo"
         return try {
-            val process = Shizuku.newProcess(arrayOf("sh", "-c", command), null, null)
+            val method = Shizuku::class.java.getDeclaredMethod(
+                "newProcess",
+                Array<String>::class.java,
+                Array<String>::class.java,
+                String::class.java
+            ).apply { isAccessible = true }
+            val process = method.invoke(null, arrayOf("sh", "-c", command), null, null) as Process
             val out = BufferedReader(InputStreamReader(process.inputStream)).readText()
             val err = BufferedReader(InputStreamReader(process.errorStream)).readText()
             val code = process.waitFor()
