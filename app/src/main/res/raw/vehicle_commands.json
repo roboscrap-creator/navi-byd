@@ -1,0 +1,1648 @@
+[
+  {
+    "id": "ac.power",
+    "domain": "CLIMATE",
+    "displayName": "A/C power",
+    "label": "A/C power",
+    "labelPt": "Ar-condicionado: ligar",
+    "deviceType": 1000,
+    "featureId": 501219364,
+    "invocation": {
+      "type": "acBinderProperty",
+      "subServiceKey": "AC_AIRCONDITIONER_SERVICE",
+      "interfaceDescriptor": "com.byd.ac.IAcAirConditioner",
+      "propertyId": 101,
+      "area": 256
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 0
+      }
+    },
+    "withoutAcService": {
+      "invocation": {
+        "type": "namedMethod",
+        "deviceClass": "ac",
+        "methodName": "start",
+        "offMethodName": "stop",
+        "paramTypes": [
+          "int"
+        ],
+        "argsTemplate": [
+          1
+        ]
+      },
+      "stateFeatureId": 1077936144,
+      "stateFeatureName": "Ac.AC_POWER_STATE",
+      "nativeFeatureId": 501219364,
+      "nativeFeatureName": "Ac.AC_POWER_STATE_SET"
+    }
+  },
+  {
+    "id": "ac.temperature",
+    "domain": "CLIMATE",
+    "displayName": "A/C temperature",
+    "label": "A/C temperature",
+    "labelPt": "Temperatura do ar",
+    "deviceType": 1000,
+    "featureId": 501219368,
+    "invocation": {
+      "type": "acBinderProperty",
+      "subServiceKey": "AC_AIRCONDITIONER_SERVICE",
+      "interfaceDescriptor": "com.byd.ac.IAcAirConditioner",
+      "propertyId": 102,
+      "area": 256
+    },
+    "parameter": {
+      "type": "range",
+      "min": 17,
+      "max": 33,
+      "unit": "°C"
+    },
+    "withoutAcService": {
+      "invocation": {
+        "type": "namedMethod",
+        "deviceClass": "ac",
+        "methodName": "setAcTemperature",
+        "paramTypes": [
+          "int",
+          "int",
+          "int",
+          "int"
+        ],
+        "argsTemplate": [
+          1,
+          null,
+          1,
+          1
+        ]
+      },
+      "stateFeatureId": 1077936168,
+      "stateFeatureName": "Ac.AC_TEMP_MAIN",
+      "requires": {
+        "featureId": 1077936167,
+        "featureName": "Ac.AC_TEMPERATURE_UNIT",
+        "equals": 1,
+        "message": "The A/C is not showing Celsius, so its temperature is not set from here. Nothing was sent."
+      },
+      "nativeFeatureId": 501219368,
+      "nativeFeatureName": "Ac.AC_TEMP_MAIN_SET"
+    }
+  },
+  {
+    "id": "ac.fan",
+    "domain": "CLIMATE",
+    "displayName": "A/C fan level",
+    "label": "A/C fan speed",
+    "labelPt": "Velocidade do ventilador",
+    "deviceType": 1000,
+    "featureId": 501219340,
+    "invocation": {
+      "type": "acBinderProperty",
+      "subServiceKey": "AC_AIRCONDITIONER_SERVICE",
+      "interfaceDescriptor": "com.byd.ac.IAcAirConditioner",
+      "propertyId": 103,
+      "area": 256
+    },
+    "parameter": {
+      "type": "range",
+      "min": 0,
+      "max": 7
+    },
+    "withoutAcService": {
+      "invocation": {
+        "type": "namedMethod",
+        "deviceClass": "ac",
+        "methodName": "setAcWindLevel",
+        "paramTypes": [
+          "int",
+          "int"
+        ],
+        "argsTemplate": [
+          1,
+          null
+        ]
+      },
+      "stateFeatureId": 1077936156,
+      "stateFeatureName": "Ac.AC_WIND_LEVEL",
+      "nativeFeatureId": 501219340,
+      "nativeFeatureName": "Ac.AC_WIND_LEVEL_SET"
+    }
+  },
+  {
+    "id": "ac.windMode",
+    "domain": "CLIMATE",
+    "displayName": "A/C air direction",
+    "label": "Air direction",
+    "labelPt": "Direção do ar",
+    "deviceType": 1000,
+    "featureId": 501219336,
+    "invocation": {
+      "type": "acBinderProperty",
+      "subServiceKey": "AC_AIRCONDITIONER_SERVICE",
+      "interfaceDescriptor": "com.byd.ac.IAcAirConditioner",
+      "propertyId": 113,
+      "area": 256
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "face": 1,
+        "faceAndFeet": 2,
+        "feet": 3,
+        "feetAndDefrost": 4,
+        "defrost": 5
+      }
+    },
+    "withoutAcService": {
+      "invocation": {
+        "type": "namedMethod",
+        "deviceClass": "ac",
+        "methodName": "setAcWindMode",
+        "paramTypes": [
+          "int",
+          "int"
+        ],
+        "argsTemplate": [
+          1,
+          null
+        ]
+      },
+      "stateFeatureId": 1077936152,
+      "stateFeatureName": "Ac.AC_WIND_MODE",
+      "nativeFeatureId": 501219336,
+      "nativeFeatureName": "Ac.AC_WIND_MODE_SET"
+    }
+  },
+  {
+    "id": "window.driver",
+    "domain": "BODYWORK",
+    "displayName": "Driver window",
+    "label": "Driver window",
+    "labelPt": "Janela do motorista",
+    "deviceType": 1001,
+    "featureId": 1125122104,
+    "featureName": "Bodywork.BODYWORK_LF_WINDOW_CTRL_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "open": 1,
+        "close": 2,
+        "stop": 3,
+        "half": 4,
+        "breath": 5
+      }
+    }
+  },
+  {
+    "id": "window.passenger",
+    "domain": "BODYWORK",
+    "displayName": "Passenger window",
+    "label": "Passenger window",
+    "labelPt": "Janela do passageiro",
+    "deviceType": 1001,
+    "featureId": 1125122107,
+    "featureName": "Bodywork.BODYWORK_RF_WINDOW_CTRL_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "open": 1,
+        "close": 2,
+        "stop": 3,
+        "half": 4,
+        "breath": 5
+      }
+    }
+  },
+  {
+    "id": "window.rearLeft",
+    "domain": "BODYWORK",
+    "displayName": "Rear-left window",
+    "label": "Rear-left window",
+    "labelPt": "Janela traseira esquerda",
+    "deviceType": 1001,
+    "featureId": 1125122112,
+    "featureName": "Bodywork.BODYWORK_LR_WINDOW_CTRL_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "open": 1,
+        "close": 2,
+        "stop": 3,
+        "half": 4,
+        "breath": 5
+      }
+    }
+  },
+  {
+    "id": "window.rearRight",
+    "domain": "BODYWORK",
+    "displayName": "Rear-right window",
+    "label": "Rear-right window",
+    "labelPt": "Janela traseira direita",
+    "deviceType": 1001,
+    "featureId": 1125122115,
+    "featureName": "Bodywork.BODYWORK_RR_WINDOW_CTRL_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "open": 1,
+        "close": 2,
+        "stop": 3,
+        "half": 4,
+        "breath": 5
+      }
+    }
+  },
+  {
+    "id": "sunroof",
+    "domain": "BODYWORK",
+    "displayName": "Sunroof",
+    "label": "Sunroof",
+    "labelPt": "Teto solar",
+    "deviceType": 1001,
+    "featureId": 1125122056,
+    "featureName": "Bodywork.BODYWORK_MOON_ROOF_CTL_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "close": 0,
+        "open": 252,
+        "breath": 253
+      }
+    }
+  },
+  {
+    "id": "sunroof.openPercent",
+    "domain": "BODYWORK",
+    "displayName": "Sunroof open percent",
+    "label": "Sunroof position",
+    "labelPt": "Posição do teto solar",
+    "deviceType": 1001,
+    "featureId": 1330642976,
+    "featureName": "Bodywork.BODYWORK_MOON_ROOF_OPEN_PERCENT_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    }
+  },
+  {
+    "id": "sunshade.percent",
+    "domain": "BODYWORK",
+    "displayName": "Sunshade",
+    "label": "Sunshade",
+    "labelPt": "Cortina do teto solar",
+    "deviceType": 1001,
+    "featureId": 1330642984,
+    "featureName": "Bodywork.BODYWORK_SUNSHADE_PANEL_PERCENT_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    }
+  },
+  {
+    "id": "audio.volume",
+    "domain": "AUDIO",
+    "displayName": "Volume of the car's sound (the media volume), 0 (silent) to 39 (loudest)",
+    "label": "Volume",
+    "labelPt": "Volume",
+    "invocation": {
+      "type": "streamVolume",
+      "stream": 3
+    },
+    "parameter": {
+      "type": "range",
+      "min": 0,
+      "max": 39
+    }
+  },
+  {
+    "id": "audio.mediaMute",
+    "domain": "AUDIO",
+    "displayName": "Mute or unmute the media sound (music, radio, video). The car's own sounds and the assistant are not touched",
+    "label": "Media sound",
+    "labelPt": "Som da mídia",
+    "deviceType": 1002,
+    "featureId": 470810680,
+    "featureName": "Audio.AUDIO_MEDIA_SOUND_MUTE_SET_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "unmute": 1,
+        "mute": 2
+      }
+    },
+    "stateFeatureId": 1339031597,
+    "stateFeatureName": "Audio.AUDIO_MEDIA_SOUND_MUTE_STATE"
+  },
+  {
+    "id": "audio.navigationVolume",
+    "domain": "AUDIO",
+    "displayName": "Navigation voice volume, 0 to 10",
+    "label": "Navigation volume",
+    "labelPt": "Volume da navegação",
+    "deviceType": 1002,
+    "featureId": 1309081616,
+    "featureName": "Audio.AUDIO_NAVI_VOLUME_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "range",
+      "min": 0,
+      "max": 10
+    },
+    "stateFeatureId": 1108344868,
+    "stateFeatureName": "Audio.AUDIO_NAVI_VOLUME"
+  },
+  {
+    "id": "audio.soundFocus",
+    "domain": "AUDIO",
+    "displayName": "Where the sound system focuses the sound: whole car, front seats or back seats",
+    "label": "Sound focus",
+    "labelPt": "Foco do som",
+    "deviceType": 1002,
+    "featureId": 470810653,
+    "featureName": "Audio.AUDIO_LEFT_RIGHT_FIELD_SET_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "whole_car": 6,
+        "front": 7,
+        "back_seats": 4
+      }
+    },
+    "stateFeatureId": 1339031565,
+    "stateFeatureName": "Audio.AUDIO_SOUND_FIELD_FOCUS_STATE"
+  },
+  {
+    "id": "audio.spaceSound",
+    "domain": "AUDIO",
+    "displayName": "Devialet Space sound (the added vertical immersive sound) on or off",
+    "label": "Space sound",
+    "labelPt": "Som Space",
+    "deviceType": 1002,
+    "featureId": 372244496,
+    "featureName": "Audio.AUDIO_SPACE_SOUND_EFFECT_STATUS_IVI_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "on": 2
+      }
+    },
+    "stateFeatureId": 1263534096,
+    "stateFeatureName": "Audio.AUDIO_SPACE_SOUND_EFFECT_STATUS_IVI"
+  },
+  {
+    "id": "audio.spaceSoundMode",
+    "domain": "AUDIO",
+    "displayName": "Devialet Space sound strength: soft, standard or strong",
+    "label": "Space sound strength",
+    "labelPt": "Intensidade do som Space",
+    "deviceType": 1002,
+    "featureId": 372244498,
+    "featureName": "Audio.AUDIO_SPACE_SOUND_MODE_STATUS_IVI_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "soft": 1,
+        "standard": 2,
+        "strong": 3
+      }
+    },
+    "stateFeatureId": 1263534098,
+    "stateFeatureName": "Audio.AUDIO_SPACE_SOUND_MODE_STATUS_IVI"
+  },
+  {
+    "id": "audio.headrestSound",
+    "domain": "AUDIO",
+    "displayName": "Devialet Headrest Sound of the driver's headrest speaker: off, surround (car speakers plus headrest), interactive (calls and navigation in the headrest) or exclusive (music in the headrest only)",
+    "label": "Headrest sound",
+    "labelPt": "Som do apoio de cabeça",
+    "deviceType": 1002,
+    "featureId": -1676672971,
+    "featureName": "Audio.AUDIO_HEADREST_SOUND_EFFECT_STATUS_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "surround": 2,
+        "interactive": 3,
+        "exclusive": 4
+      }
+    },
+    "stateFeatureId": 1253048341,
+    "stateFeatureName": "Audio.AUDIO_HEADREST_SOUND_EFFECT_STATUS_IVI"
+  },
+  {
+    "id": "audio.soundStyle",
+    "domain": "AUDIO",
+    "displayName": "Devialet Sound Features, the sound style of the car speakers: fidelity, soft, dynamic, heavy, speech or custom",
+    "label": "Sound style",
+    "labelPt": "Estilo de som",
+    "deviceType": 1002,
+    "featureId": -1693450216,
+    "featureName": "Audio.AUDIO_DYNAUDIO_SOUND_FEATURES_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "fidelity": 1,
+        "soft": 2,
+        "dynamic": 3,
+        "heavy": 4,
+        "speech": 5,
+        "custom": 6
+      }
+    },
+    "stateFeatureId": 1281359880,
+    "stateFeatureName": "Audio.AUDIO_DYNAUDIO_SOUND_FEATURES_IVI"
+  },
+  {
+    "id": "trunk",
+    "domain": "SETTING",
+    "displayName": "Trunk",
+    "label": "Trunk",
+    "labelPt": "Porta-malas",
+    "deviceType": 1023,
+    "featureId": 1125122080,
+    "featureName": "Setting.SET_VOICE_CTRL_BACK_DOOR_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "open": 1,
+        "stop": 2,
+        "close": 3
+      }
+    }
+  },
+  {
+    "id": "screen.rotation",
+    "domain": "SETTING",
+    "displayName": "Screen rotation",
+    "label": "Screen rotation",
+    "labelPt": "Rotação da tela",
+    "invocation": {
+      "type": "namedMethod",
+      "deviceClass": "setting",
+      "methodName": "setPadRotation",
+      "paramTypes": [
+        "int"
+      ],
+      "argsTemplate": [
+        null
+      ]
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "horizontal": 1,
+        "vertical": 2
+      }
+    }
+  },
+  {
+    "id": "mirrors.autoFold",
+    "domain": "SETTING",
+    "displayName": "Fold the side mirrors automatically when the car is locked (setting)",
+    "label": "Mirror auto fold",
+    "labelPt": "Rebatimento automático dos retrovisores",
+    "deviceType": 1023,
+    "featureId": 1312817178,
+    "featureName": "Setting.SET_CAR_EXTREARMIR_FOLLOWUP_SWITCH_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 0,
+        "on": 1
+      }
+    },
+    "stateFeatureId": 1081081884,
+    "stateFeatureName": "Setting.SET_CAR_EXTREARMIR_FOLLOWUP_SWITCH"
+  },
+  {
+    "id": "mirrors.tiltInReverse",
+    "domain": "SETTING",
+    "displayName": "Tilt the side mirrors down when reversing (setting)",
+    "label": "Mirror tilt in reverse",
+    "labelPt": "Inclinação dos retrovisores na ré",
+    "deviceType": 1023,
+    "featureId": 1312817180,
+    "featureName": "Setting.SET_CAR_REAR_VIEW_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 0,
+        "on": 1
+      }
+    },
+    "stateFeatureId": 1228931096,
+    "stateFeatureName": "Setting.SET_CAR_REAR_VIEW",
+    "overrides": [
+      {
+        "whenValue": 0,
+        "featureId": 1312817180,
+        "featureName": "Setting.SET_CAR_REAR_VIEW_SET",
+        "sendValue": 2
+      }
+    ]
+  },
+  {
+    "id": "ambient.color",
+    "domain": "SETTING",
+    "displayName": "Ambient light colour for the whole cabin. If the lights keep changing colour by themselves, switch the dynamic setting off first",
+    "label": "Ambient colour",
+    "labelPt": "Cor da luz ambiente",
+    "deviceType": 1023,
+    "invocation": {
+      "type": "namedMethod",
+      "deviceClass": "setting",
+      "methodName": "setIALColor",
+      "paramTypes": [
+        "int",
+        "int",
+        "int"
+      ],
+      "argsTemplate": [
+        3,
+        null,
+        1
+      ]
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "pink": 4,
+        "magenta": 4,
+        "purple": 8,
+        "dark_blue": 12,
+        "blue": 16,
+        "sky_blue": 24,
+        "cyan": 32,
+        "mint": 48,
+        "light_green": 52,
+        "green": 56,
+        "lime": 64,
+        "yellow": 80,
+        "gold": 84,
+        "amber": 88,
+        "orange": 92,
+        "deep_orange": 96,
+        "red": 104,
+        "crimson": 108,
+        "coral": 112,
+        "warm_white": 116,
+        "cold_white": 124,
+        "ice_blue": 127
+      }
+    },
+    "stateFeatureId": 1121976336,
+    "stateFeatureName": "Setting.SET_IAL_FRONT_COLOR"
+  },
+  {
+    "id": "ambient.brightness",
+    "domain": "SETTING",
+    "displayName": "Ambient light brightness for the whole cabin, 1 (dimmest) to 6 (brightest)",
+    "label": "Ambient brightness",
+    "labelPt": "Brilho da luz ambiente",
+    "deviceType": 1023,
+    "invocation": {
+      "type": "namedMethod",
+      "deviceClass": "setting",
+      "methodName": "setIALBrightness",
+      "paramTypes": [
+        "int",
+        "int",
+        "int"
+      ],
+      "argsTemplate": [
+        3,
+        null,
+        1
+      ]
+    },
+    "parameter": {
+      "type": "range",
+      "min": 1,
+      "max": 6
+    },
+    "valueOffset": -1,
+    "stateFeatureId": 1121976328,
+    "stateFeatureName": "Setting.SET_IAL_FRONT_BRIGHTNESS"
+  },
+  {
+    "id": "ambient.dynamic",
+    "domain": "LIGHT",
+    "displayName": "Dynamic multi-colour effect of the ambient lights (the 'Dynamic Colors' scene)",
+    "label": "Dynamic colours",
+    "labelPt": "Cores dinâmicas",
+    "deviceType": 1004,
+    "featureId": 1276153886,
+    "featureName": "Light.LIGHT_DYNAMIC_COLORFUL_SWITHCH_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 2
+      }
+    },
+    "stateFeatureId": 679477578,
+    "stateFeatureName": "Light.LIGHT_DYNAMIC_COLORFUL_SWITHCH_STATE"
+  },
+  {
+    "id": "fridge.mode",
+    "domain": "SETTING",
+    "displayName": "Fridge mode: off, cooling or heating",
+    "label": "Fridge",
+    "labelPt": "Geladeira",
+    "deviceType": 1023,
+    "featureId": 850427920,
+    "featureName": "Setting.SETTING_VEHICLE_REFRIGERATOR_WORKING_STATUS_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 3,
+        "cool": 1,
+        "heat": 2
+      }
+    },
+    "stateFeatureId": 1220542488,
+    "stateFeatureName": "Setting.SETTING_VEHICLE_REFRIGERATOR_WORKING_STATUS"
+  },
+  {
+    "id": "fridge.cool.temperature",
+    "domain": "SETTING",
+    "displayName": "Fridge cooling temperature (only while the fridge is cooling; switch it to cooling first)",
+    "label": "Fridge cooling temperature",
+    "labelPt": "Temperatura de resfriamento da geladeira",
+    "deviceType": 1023,
+    "featureId": 850427928,
+    "featureName": "Setting.SETTING_VEHICLE_REFRIGERATOR_TEMP_REGULATION_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "range",
+      "min": -6,
+      "max": 6,
+      "unit": "°C"
+    },
+    "stateFeatureId": 1220542480,
+    "stateFeatureName": "Setting.SETTING_VEHICLE_REFRIGERATOR_TEMP_REGULATION",
+    "valueOffset": 19,
+    "requires": {
+      "featureId": 1220542488,
+      "featureName": "Setting.SETTING_VEHICLE_REFRIGERATOR_WORKING_STATUS",
+      "equals": 1,
+      "message": "The fridge isn't cooling. Switch it to cooling mode first."
+    }
+  },
+  {
+    "id": "seat.driver.heating",
+    "domain": "SETTING",
+    "displayName": "Driver seat heating",
+    "label": "Driver seat heating",
+    "labelPt": "Aquecimento do banco do motorista",
+    "deviceType": 1023,
+    "featureId": 1125122068,
+    "featureName": "Setting.SET_DRIVER_SEAT_HEATING_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "low": 2,
+        "high": 3
+      }
+    },
+    "stateFeatureId": 1335885835,
+    "stateFeatureName": "Setting.SET_DRIVER_SEAT_HEATING_STATE"
+  },
+  {
+    "id": "seat.driver.ventilation",
+    "domain": "SETTING",
+    "displayName": "Driver seat ventilation",
+    "label": "Driver seat ventilation",
+    "labelPt": "Ventilação do banco do motorista",
+    "deviceType": 1023,
+    "featureId": 1125122064,
+    "featureName": "Setting.SET_DRIVER_SEAT_VENTILATING_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "low": 2,
+        "high": 3
+      }
+    },
+    "stateFeatureId": 1335885832,
+    "stateFeatureName": "Setting.SET_DRIVER_SEAT_VENTILATING_STATE"
+  },
+  {
+    "id": "seat.passenger.heating",
+    "domain": "SETTING",
+    "displayName": "Front passenger seat heating",
+    "label": "Passenger seat heating",
+    "labelPt": "Aquecimento do banco do passageiro",
+    "deviceType": 1023,
+    "featureId": 1125122076,
+    "featureName": "Setting.SET_PASSENGER_SEAT_HEATING_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "low": 2,
+        "high": 3
+      }
+    },
+    "stateFeatureId": 1335885843,
+    "stateFeatureName": "Setting.SET_PASSENGER_SEAT_HEATING_STATE"
+  },
+  {
+    "id": "seat.passenger.ventilation",
+    "domain": "SETTING",
+    "displayName": "Front passenger seat ventilation",
+    "label": "Passenger seat ventilation",
+    "labelPt": "Ventilação do banco do passageiro",
+    "deviceType": 1023,
+    "featureId": 1125122072,
+    "featureName": "Setting.SET_PASSENGER_SEAT_VENTILATING_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "low": 2,
+        "high": 3
+      }
+    },
+    "stateFeatureId": 1335885840,
+    "stateFeatureName": "Setting.SET_PASSENGER_SEAT_VENTILATING_STATE"
+  },
+  {
+    "id": "seat.rearLeft.heating",
+    "domain": "SETTING",
+    "displayName": "Rear-left seat heating",
+    "label": "Rear-left seat heating",
+    "labelPt": "Aquecimento do banco traseiro esquerdo",
+    "deviceType": 1023,
+    "featureId": 1125122091,
+    "featureName": "Setting.SET_REAR_LEFT_SEAT_HEATING_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "low": 2,
+        "high": 3
+      }
+    },
+    "stateFeatureId": 1214251019,
+    "stateFeatureName": "Setting.SET_REAR_LEFT_SEAT_HEATING_STATE"
+  },
+  {
+    "id": "seat.rearLeft.ventilation",
+    "domain": "SETTING",
+    "displayName": "Rear-left seat ventilation",
+    "label": "Rear-left seat ventilation",
+    "labelPt": "Ventilação do banco traseiro esquerdo",
+    "deviceType": 1023,
+    "featureId": 1125122088,
+    "featureName": "Setting.SET_REAR_LEFT_SEAT_VENTILATING_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "low": 2,
+        "high": 3
+      }
+    },
+    "stateFeatureId": 1214251016,
+    "stateFeatureName": "Setting.SET_REAR_LEFT_SEAT_VENTILATING_STATE"
+  },
+  {
+    "id": "seat.rearRight.heating",
+    "domain": "SETTING",
+    "displayName": "Rear-right seat heating",
+    "label": "Rear-right seat heating",
+    "labelPt": "Aquecimento do banco traseiro direito",
+    "deviceType": 1023,
+    "featureId": 1125122099,
+    "featureName": "Setting.SET_REAR_RIGHT_SEAT_HEATING_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "low": 2,
+        "high": 3
+      }
+    },
+    "stateFeatureId": 1214251027,
+    "stateFeatureName": "Setting.SET_REAR_RIGHT_SEAT_HEATING_STATE"
+  },
+  {
+    "id": "seat.rearRight.ventilation",
+    "domain": "SETTING",
+    "displayName": "Rear-right seat ventilation",
+    "label": "Rear-right seat ventilation",
+    "labelPt": "Ventilação do banco traseiro direito",
+    "deviceType": 1023,
+    "featureId": 1125122096,
+    "featureName": "Setting.SET_REAR_RIGHT_SEAT_VENTILATING_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "low": 2,
+        "high": 3
+      }
+    },
+    "stateFeatureId": 1214251024,
+    "stateFeatureName": "Setting.SET_REAR_RIGHT_SEAT_VENTILATING_STATE"
+  },
+  {
+    "id": "steeringWheel.heating",
+    "domain": "SETTING",
+    "displayName": "Steering wheel heating",
+    "label": "Steering wheel heating",
+    "labelPt": "Aquecimento do volante",
+    "deviceType": 1023,
+    "featureId": 944767029,
+    "featureName": "Setting.SET_STEERING_WHEEL_HEAT_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "on": 2
+      }
+    },
+    "stateFeatureId": 1116733454,
+    "stateFeatureName": "Setting.SET_STEERING_WHEEL_HEAT_STATE"
+  },
+  {
+    "id": "fridge.heat.temperature",
+    "domain": "SETTING",
+    "displayName": "Fridge heating temperature (only while the fridge is heating; switch it to heating first)",
+    "label": "Fridge heating temperature",
+    "labelPt": "Temperatura de aquecimento da geladeira",
+    "deviceType": 1023,
+    "featureId": 850427928,
+    "featureName": "Setting.SETTING_VEHICLE_REFRIGERATOR_TEMP_REGULATION_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "range",
+      "min": 35,
+      "max": 50,
+      "unit": "°C"
+    },
+    "stateFeatureId": 1220542480,
+    "stateFeatureName": "Setting.SETTING_VEHICLE_REFRIGERATOR_TEMP_REGULATION",
+    "requires": {
+      "featureId": 1220542488,
+      "featureName": "Setting.SETTING_VEHICLE_REFRIGERATOR_WORKING_STATUS",
+      "equals": 2,
+      "message": "The fridge isn't heating. Switch it to heating mode first."
+    }
+  },
+  {
+    "id": "dashcam.record",
+    "domain": "SETTING",
+    "displayName": "Start or stop the dashcam recording (it normally records all the time while the car is on)",
+    "label": "Dashcam recording",
+    "labelPt": "Gravação da dashcam",
+    "invocation": {
+      "type": "binderCommand",
+      "serviceName": "IBYDCDRService",
+      "interfaceDescriptor": "android.cdrservice.IBYDCDRService",
+      "transactionCode": 1,
+      "commandCode": 0,
+      "successCodes": [
+        1
+      ],
+      "failureMessages": {
+        "21": "The dashcam is switched off in its own settings.",
+        "22": "The dashcam cannot record now: its camera is unavailable or the car is in a low-power state.",
+        "23": "The car is switched off, so the dashcam is not running.",
+        "24": "The dashcam is still saving a locked clip; try again in a moment.",
+        "26": "The dashcam could not start.",
+        "10": "The dashcam's memory card did not answer in time.",
+        "11": "There is no memory card in the dashcam.",
+        "12": "The dashcam's memory card has a problem.",
+        "13": "The dashcam's memory card has a problem.",
+        "14": "The dashcam's memory card is full.",
+        "15": "The dashcam's memory card has a problem.",
+        "16": "The dashcam's memory card has a problem.",
+        "17": "The dashcam's memory card has a problem.",
+        "18": "The dashcam's memory card has a problem.",
+        "19": "The dashcam's memory card has a problem.",
+        "20": "The dashcam's memory card has a problem."
+      }
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "start": 1,
+        "stop": 0
+      }
+    }
+  },
+  {
+    "id": "dashcam.photo",
+    "domain": "SETTING",
+    "displayName": "Take a still photo with the dashcam",
+    "label": "Dashcam photo",
+    "labelPt": "Foto da dashcam",
+    "invocation": {
+      "type": "binderCommand",
+      "serviceName": "IBYDCDRService",
+      "interfaceDescriptor": "android.cdrservice.IBYDCDRService",
+      "transactionCode": 1,
+      "commandCode": 1,
+      "successCodes": [
+        1
+      ],
+      "failureMessages": {
+        "21": "The dashcam is switched off in its own settings.",
+        "22": "The dashcam cannot record now: its camera is unavailable or the car is in a low-power state.",
+        "23": "The car is switched off, so the dashcam is not running.",
+        "24": "The dashcam is still saving a locked clip; try again in a moment.",
+        "26": "The dashcam could not start.",
+        "10": "The dashcam's memory card did not answer in time.",
+        "11": "There is no memory card in the dashcam.",
+        "12": "The dashcam's memory card has a problem.",
+        "13": "The dashcam's memory card has a problem.",
+        "14": "The dashcam's memory card is full.",
+        "15": "The dashcam's memory card has a problem.",
+        "16": "The dashcam's memory card has a problem.",
+        "17": "The dashcam's memory card has a problem.",
+        "18": "The dashcam's memory card has a problem.",
+        "19": "The dashcam's memory card has a problem.",
+        "20": "The dashcam's memory card has a problem."
+      }
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "take": 0
+      }
+    }
+  },
+  {
+    "id": "dashcam.lock",
+    "domain": "SETTING",
+    "displayName": "Save the current dashcam clip so it is not overwritten (an emergency or event clip)",
+    "label": "Save dashcam clip",
+    "labelPt": "Salvar clipe da dashcam",
+    "invocation": {
+      "type": "binderCommand",
+      "serviceName": "IBYDCDRService",
+      "interfaceDescriptor": "android.cdrservice.IBYDCDRService",
+      "transactionCode": 1,
+      "commandCode": 2,
+      "successCodes": [
+        2,
+        3
+      ],
+      "failureMessages": {
+        "21": "The dashcam is switched off in its own settings.",
+        "22": "The dashcam cannot record now: its camera is unavailable or the car is in a low-power state.",
+        "23": "The car is switched off, so the dashcam is not running.",
+        "24": "The dashcam is still saving a locked clip; try again in a moment.",
+        "26": "The dashcam could not start.",
+        "10": "The dashcam's memory card did not answer in time.",
+        "11": "There is no memory card in the dashcam.",
+        "12": "The dashcam's memory card has a problem.",
+        "13": "The dashcam's memory card has a problem.",
+        "14": "The dashcam's memory card is full.",
+        "15": "The dashcam's memory card has a problem.",
+        "16": "The dashcam's memory card has a problem.",
+        "17": "The dashcam's memory card has a problem.",
+        "18": "The dashcam's memory card has a problem.",
+        "19": "The dashcam's memory card has a problem.",
+        "20": "The dashcam's memory card has a problem."
+      }
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "save": 0
+      }
+    }
+  },
+  {
+    "id": "dashcam.audio",
+    "domain": "SETTING",
+    "displayName": "Record sound inside the car with the dashcam video, on or off",
+    "label": "Dashcam audio",
+    "labelPt": "Áudio da dashcam",
+    "invocation": {
+      "type": "binderCommand",
+      "serviceName": "IBYDCDRService",
+      "interfaceDescriptor": "android.cdrservice.IBYDCDRService",
+      "transactionCode": 1,
+      "commandCode": 6,
+      "successCodes": [
+        1
+      ],
+      "failureMessages": {
+        "21": "The dashcam is switched off in its own settings.",
+        "22": "The dashcam cannot record now: its camera is unavailable or the car is in a low-power state.",
+        "23": "The car is switched off, so the dashcam is not running.",
+        "24": "The dashcam is still saving a locked clip; try again in a moment.",
+        "26": "The dashcam could not start.",
+        "10": "The dashcam's memory card did not answer in time.",
+        "11": "There is no memory card in the dashcam.",
+        "12": "The dashcam's memory card has a problem.",
+        "13": "The dashcam's memory card has a problem.",
+        "14": "The dashcam's memory card is full.",
+        "15": "The dashcam's memory card has a problem.",
+        "16": "The dashcam's memory card has a problem.",
+        "17": "The dashcam's memory card has a problem.",
+        "18": "The dashcam's memory card has a problem.",
+        "19": "The dashcam's memory card has a problem.",
+        "20": "The dashcam's memory card has a problem."
+      }
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 0
+      }
+    }
+  },
+  {
+    "id": "dashcam.collisionSensitivity",
+    "domain": "SETTING",
+    "displayName": "How sensitive the dashcam is to bumps when it saves an event clip: low, middle or high",
+    "label": "Dashcam sensitivity",
+    "labelPt": "Sensibilidade da dashcam",
+    "invocation": {
+      "type": "binderCommand",
+      "serviceName": "IBYDCDRService",
+      "interfaceDescriptor": "android.cdrservice.IBYDCDRService",
+      "transactionCode": 1,
+      "commandCode": 5,
+      "successCodes": [
+        1
+      ],
+      "failureMessages": {
+        "21": "The dashcam is switched off in its own settings.",
+        "22": "The dashcam cannot record now: its camera is unavailable or the car is in a low-power state.",
+        "23": "The car is switched off, so the dashcam is not running.",
+        "24": "The dashcam is still saving a locked clip; try again in a moment.",
+        "26": "The dashcam could not start.",
+        "10": "The dashcam's memory card did not answer in time.",
+        "11": "There is no memory card in the dashcam.",
+        "12": "The dashcam's memory card has a problem.",
+        "13": "The dashcam's memory card has a problem.",
+        "14": "The dashcam's memory card is full.",
+        "15": "The dashcam's memory card has a problem.",
+        "16": "The dashcam's memory card has a problem.",
+        "17": "The dashcam's memory card has a problem.",
+        "18": "The dashcam's memory card has a problem.",
+        "19": "The dashcam's memory card has a problem.",
+        "20": "The dashcam's memory card has a problem."
+      }
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "low": 6,
+        "middle": 7,
+        "high": 8
+      }
+    }
+  },
+  {
+    "id": "window.driver.position",
+    "domain": "BODYWORK",
+    "displayName": "Driver window as a percent closed: 100 = fully closed (raised all the way), 0 = fully open (lowered all the way), 50 = half",
+    "label": "Driver window position",
+    "labelPt": "Posição da janela do motorista",
+    "deviceType": 1001,
+    "featureId": 1276219408,
+    "featureName": "Bodywork.BODYWORK_LF_WINDOW_TARGET_POSITION_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "stateFeatureId": 947912728,
+    "stateFeatureName": "Bodywork.BODYWORK_WINDOW_LEFT_FRONT_PERCENT",
+    "stateTolerance": 3,
+    "gradual": true,
+    "valueOffset": 100,
+    "inverted": true,
+    "requiresReadbackElsewhere": true
+  },
+  {
+    "id": "window.passenger.position",
+    "domain": "BODYWORK",
+    "displayName": "Passenger window as a percent closed: 100 = fully closed (raised all the way), 0 = fully open (lowered all the way), 50 = half",
+    "label": "Passenger window position",
+    "labelPt": "Posição da janela do passageiro",
+    "deviceType": 1001,
+    "featureId": 1276219424,
+    "featureName": "Bodywork.BODYWORK_RF_WINDOW_TARGET_POSITION_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "stateFeatureId": 1267728400,
+    "stateFeatureName": "Bodywork.BODYWORK_WINDOW_RIGHT_FRONT_PERCENT",
+    "stateTolerance": 3,
+    "gradual": true,
+    "valueOffset": 100,
+    "inverted": true,
+    "requiresReadbackElsewhere": true
+  },
+  {
+    "id": "window.rearLeft.position",
+    "domain": "BODYWORK",
+    "displayName": "Rear-left window as a percent closed: 100 = fully closed (raised all the way), 0 = fully open (lowered all the way), 50 = half",
+    "label": "Rear-left window position",
+    "labelPt": "Posição da janela traseira esquerda",
+    "deviceType": 1001,
+    "featureId": 1276219416,
+    "featureName": "Bodywork.BODYWORK_LR_WINDOW_TARGET_POSITION_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "stateFeatureId": 947912736,
+    "stateFeatureName": "Bodywork.BODYWORK_WINDOW_LEFT_REAR_PERCENT",
+    "stateTolerance": 3,
+    "gradual": true,
+    "valueOffset": 100,
+    "inverted": true,
+    "requiresReadbackElsewhere": true
+  },
+  {
+    "id": "window.rearRight.position",
+    "domain": "BODYWORK",
+    "displayName": "Rear-right window as a percent closed: 100 = fully closed (raised all the way), 0 = fully open (lowered all the way), 50 = half",
+    "label": "Rear-right window position",
+    "labelPt": "Posição da janela traseira direita",
+    "deviceType": 1001,
+    "featureId": 1276219432,
+    "featureName": "Bodywork.BODYWORK_RR_WINDOW_TARGET_POSITION_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "stateFeatureId": 947912752,
+    "stateFeatureName": "Bodywork.BODYWORK_WINDOW_RIGHT_REAR_PERCENT",
+    "stateTolerance": 3,
+    "gradual": true,
+    "valueOffset": 100,
+    "inverted": true,
+    "requiresReadbackElsewhere": true
+  },
+  {
+    "id": "seat.driver.massage",
+    "domain": "SETTING",
+    "displayName": "Driver seat massage",
+    "label": "Driver seat massage",
+    "labelPt": "Massagem do banco do motorista",
+    "deviceType": 1023,
+    "featureId": 1276190736,
+    "featureName": "Setting.SET_MAIN_DRIVING_SEAT_MASSAGE_WORK_INTENSUTY_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 0,
+        "low": 1,
+        "medium": 2,
+        "high": 3
+      }
+    },
+    "stateFeatureId": 1335885876,
+    "stateFeatureName": "Setting.SET_FRONT_LEFT_SEAT_MASSAGE_LEVEL",
+    "overrides": [
+      {
+        "whenValue": 0,
+        "featureId": 1276190752,
+        "featureName": "Setting.SET_MAIN_DRIVER_SEAT_MASSAGE_WORKING_MODE_SET",
+        "sendValue": 1
+      }
+    ]
+  },
+  {
+    "id": "seat.passenger.massage",
+    "domain": "SETTING",
+    "displayName": "Front passenger seat massage",
+    "label": "Passenger seat massage",
+    "labelPt": "Massagem do banco do passageiro",
+    "deviceType": 1023,
+    "featureId": 1276190739,
+    "featureName": "Setting.SET_CO_DRIVING_SEAT_MASSAGE_WORK_INTENSUTY_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 0,
+        "low": 1,
+        "medium": 2,
+        "high": 3
+      }
+    },
+    "stateFeatureId": 1335885884,
+    "stateFeatureName": "Setting.SET_FRONT_RIGHT_SEAT_MASSAGE_LEVEL",
+    "overrides": [
+      {
+        "whenValue": 0,
+        "featureId": 1276190756,
+        "featureName": "Setting.SET_CO_DRIVER_SEAT_MASSAGE_WORKING_MODE_SET",
+        "sendValue": 1
+      }
+    ]
+  },
+  {
+    "id": "cabin.light",
+    "domain": "SETTING",
+    "displayName": "Cabin ceiling light",
+    "label": "Cabin light",
+    "labelPt": "Luz da cabine",
+    "deviceType": 1023,
+    "featureId": 1330643002,
+    "featureName": "Setting.SET_INSIDE_LIGHT_STATE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "on": 2
+      }
+    },
+    "stateFeatureId": 1121976365,
+    "stateFeatureName": "Setting.SET_INSIDE_LIGHT_STATE"
+  },
+  {
+    "id": "ac.airSource",
+    "domain": "CLIMATE",
+    "displayName": "A/C air source: outside (fresh) air or inside (recirculated) air",
+    "label": "Air source",
+    "labelPt": "Fonte do ar",
+    "deviceType": 1000,
+    "featureId": 1077936148,
+    "invocation": {
+      "type": "acBinderProperty",
+      "subServiceKey": "AC_AIRCONDITIONER_SERVICE",
+      "interfaceDescriptor": "com.byd.ac.IAcAirConditioner",
+      "propertyId": 109,
+      "area": 256
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "outside": 0,
+        "inside": 1
+      }
+    },
+    "withoutAcService": {
+      "invocation": {
+        "type": "namedMethod",
+        "deviceClass": "ac",
+        "methodName": "setAcCycleMode",
+        "paramTypes": [
+          "int",
+          "int"
+        ],
+        "argsTemplate": [
+          1,
+          null
+        ]
+      },
+      "stateFeatureId": 1077936148,
+      "stateFeatureName": "Ac.AC_CYCLE_MODE",
+      "nativeFeatureId": 501219355,
+      "nativeFeatureName": "Ac.AC_CYCLE_MODE_SET"
+    }
+  },
+  {
+    "id": "ac.ventilation",
+    "domain": "CLIMATE",
+    "displayName": "A/C ventilation mode (fan only with outside air, no cooling)",
+    "label": "A/C ventilation",
+    "labelPt": "Ventilação do ar-condicionado",
+    "deviceType": 1000,
+    "featureId": 1314914314,
+    "invocation": {
+      "type": "acBinderProperty",
+      "subServiceKey": "AC_AIRCONDITIONER_SERVICE",
+      "interfaceDescriptor": "com.byd.ac.IAcAirConditioner",
+      "propertyId": 105,
+      "area": 256
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 0
+      }
+    },
+    "withoutAcService": {
+      "invocation": {
+        "type": "namedMethod",
+        "deviceClass": "ac",
+        "methodName": "setAcVentilationState",
+        "paramTypes": [
+          "int",
+          "int"
+        ],
+        "argsTemplate": [
+          1,
+          null
+        ]
+      },
+      "stateFeatureId": 1314914314,
+      "stateFeatureName": "Ac.AC_VENTILATION_STATE",
+      "nativeFeatureId": 501219394,
+      "nativeFeatureName": "Ac.AC_VENTILATION_STATE_SET"
+    }
+  },
+  {
+    "id": "ac.compressor",
+    "domain": "CLIMATE",
+    "displayName": "A/C cooling (the A/C compressor button)",
+    "label": "A/C cooling",
+    "labelPt": "Resfriamento do ar-condicionado",
+    "deviceType": 1000,
+    "featureId": 1077936137,
+    "invocation": {
+      "type": "acBinderProperty",
+      "subServiceKey": "AC_AIRCONDITIONER_SERVICE",
+      "interfaceDescriptor": "com.byd.ac.IAcAirConditioner",
+      "propertyId": 104,
+      "area": 256
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 0
+      }
+    },
+    "withoutAcService": {
+      "invocation": {
+        "type": "namedMethod",
+        "deviceClass": "ac",
+        "methodName": "setAcCompressorMode",
+        "paramTypes": [
+          "int",
+          "int"
+        ],
+        "argsTemplate": [
+          1,
+          null
+        ]
+      },
+      "stateFeatureId": 1077936137,
+      "stateFeatureName": "Ac.AC_COMPRESSOR_MODE",
+      "nativeFeatureId": 501219344,
+      "nativeFeatureName": "Ac.AC_COMPRESSOR_MODE_SET"
+    }
+  },
+  {
+    "id": "ac.auto",
+    "domain": "CLIMATE",
+    "displayName": "A/C automatic mode",
+    "label": "A/C auto mode",
+    "labelPt": "Modo automático do ar-condicionado",
+    "deviceType": 1000,
+    "featureId": 1077936146,
+    "invocation": {
+      "type": "acBinderProperty",
+      "subServiceKey": "AC_AIRCONDITIONER_SERVICE",
+      "interfaceDescriptor": "com.byd.ac.IAcAirConditioner",
+      "propertyId": 114,
+      "area": 256
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "auto": 0
+      }
+    },
+    "withoutAcService": {
+      "invocation": {
+        "type": "namedMethod",
+        "deviceClass": "ac",
+        "methodName": "setAcControlMode",
+        "paramTypes": [
+          "int",
+          "int"
+        ],
+        "argsTemplate": [
+          1,
+          null
+        ]
+      },
+      "stateFeatureId": 1077936146,
+      "stateFeatureName": "Ac.AC_CTRL_MODE",
+      "nativeFeatureId": 501219352,
+      "nativeFeatureName": "Ac.AC_CTRL_MODE_SET"
+    }
+  },
+  {
+    "id": "ac.frontDefrost",
+    "domain": "CLIMATE",
+    "displayName": "Windshield defrost",
+    "label": "Windshield defrost",
+    "labelPt": "Desembaçador do para-brisa",
+    "deviceType": 1000,
+    "featureId": 1077936150,
+    "invocation": {
+      "type": "acBinderProperty",
+      "subServiceKey": "AC_AIRCONDITIONER_SERVICE",
+      "interfaceDescriptor": "com.byd.ac.IAcAirConditioner",
+      "propertyId": 107,
+      "area": 256
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 0
+      }
+    },
+    "withoutAcService": {
+      "invocation": {
+        "type": "namedMethod",
+        "deviceClass": "ac",
+        "methodName": "setAcDefrostState",
+        "paramTypes": [
+          "int",
+          "int",
+          "int"
+        ],
+        "argsTemplate": [
+          1,
+          1,
+          null
+        ]
+      },
+      "stateFeatureId": 1077936150,
+      "stateFeatureName": "Ac.AC_DEFROST_FRONT_STATE",
+      "nativeFeatureId": 501219362,
+      "nativeFeatureName": "Ac.AC_DEFROST_FRONT_STATE_SET"
+    }
+  },
+  {
+    "id": "ac.rearDefrost",
+    "domain": "CLIMATE",
+    "displayName": "Rear window defrost",
+    "label": "Rear window defrost",
+    "labelPt": "Desembaçador do vidro traseiro",
+    "deviceType": 1000,
+    "featureId": 1128267825,
+    "invocation": {
+      "type": "acBinderProperty",
+      "subServiceKey": "AC_AIRCONDITIONER_SERVICE",
+      "interfaceDescriptor": "com.byd.ac.IAcAirConditioner",
+      "propertyId": 108,
+      "area": 256
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 0
+      }
+    },
+    "withoutAcService": {
+      "invocation": {
+        "type": "namedMethod",
+        "deviceClass": "ac",
+        "methodName": "setAcDefrostState",
+        "paramTypes": [
+          "int",
+          "int",
+          "int"
+        ],
+        "argsTemplate": [
+          1,
+          2,
+          null
+        ]
+      },
+      "stateFeatureId": 1128267825,
+      "stateFeatureName": "Ac.AC_DEFROST_REAR_STATE",
+      "nativeFeatureId": 501219357,
+      "nativeFeatureName": "Ac.AC_DEFROST_REAR_STATE_SET"
+    }
+  }
+]

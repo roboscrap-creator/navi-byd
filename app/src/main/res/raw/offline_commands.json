@@ -1,0 +1,10 @@
+{
+  "wake_word": "navi",
+  "commands": [
+    { "phrase": "abrir waze", "action": "NAV_WAZE" },
+    { "phrase": "abrir spotify", "action": "MEDIA_SPOTIFY" },
+    { "phrase": "ligar ar condicionado", "action": "BYD_AC_ON" },
+    { "phrase": "desligar ar condicionado", "action": "BYD_AC_OFF" },
+    { "phrase": "modo infantil", "action": "KIDS_START" }
+  ]
+}
