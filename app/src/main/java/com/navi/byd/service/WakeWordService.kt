@@ -1,43 +1,75 @@
 package com.navi.byd.service
 
-import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.app.Service
+import android.app.*
 import android.content.Intent
 import android.os.Build
 import android.os.IBinder
+import android.speech.tts.TextToSpeech
 import android.util.Log
+import com.navi.byd.voice.VoiceRouter
+import org.json.JSONObject
+import org.vosk.Model
+import org.vosk.Recognizer
+import org.vosk.android.RecognitionListener
+import org.vosk.android.SpeechService
+import java.io.File
+import java.util.Locale
 
-class WakeWordService : Service() {
-
+class WakeWordService : Service(), RecognitionListener, TextToSpeech.OnInitListener {
     companion object {
         const val ACTION_LISTEN_NOW = "com.navi.byd.ACTION_LISTEN_NOW"
+        const val ACTION_SPEAK = "com.navi.byd.ACTION_SPEAK"
+        const val EXTRA_TEXT = "extra_text"
         const val CHANNEL_ID = "navi_voice_channel"
     }
 
+    private lateinit var router: VoiceRouter
+    private var model: Model? = null
+    private var speech: SpeechService? = null
+    private var tts: TextToSpeech? = null
+    private var listenOnce = false
+
     override fun onCreate() {
         super.onCreate()
+        router = VoiceRouter(this)
+        tts = TextToSpeech(this, this)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val ch = NotificationChannel(CHANNEL_ID, "Navi Voz", NotificationManager.IMPORTANCE_LOW)
-            getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
-            startForeground(
-                1,
-                Notification.Builder(this, CHANNEL_ID)
-                    .setContentTitle("Navi BYD ativo")
-                    .setContentText("Aguardando comando de voz ou botão do volante")
-                    .build()
-            )
+            getSystemService(NotificationManager::class.java)
+                .createNotificationChannel(NotificationChannel(CHANNEL_ID, "Navi Voz", NotificationManager.IMPORTANCE_LOW))
+            startForeground(1, Notification.Builder(this, CHANNEL_ID)
+                .setContentTitle("Navi BYD ativo")
+                .setContentText("Vosk PT offline pronto").build())
         }
-        Log.i("NaviBYD", "WakeWordService iniciado (pronto para Vosk PT).")
+        val dir = File(filesDir, "vosk-model-small-pt-0.3")
+        if (dir.exists()) Thread {
+            try {
+                model = Model(dir.absolutePath)
+                speech = SpeechService(Recognizer(model, 16000f), 16000f).apply { startListening(this@WakeWordService) }
+            } catch (e: Exception) { Log.e("NaviBYD", "Vosk erro", e) }
+        }.start()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == ACTION_LISTEN_NOW) {
-            Log.i("NaviBYD", "Escuta imediata acionada pelo volante ou UI.")
-        }
+        if (intent?.action == ACTION_LISTEN_NOW) { listenOnce = true; speak("Estou ouvindo.") }
+        if (intent?.action == ACTION_SPEAK) intent.getStringExtra(EXTRA_TEXT)?.let { speak(it) }
         return START_STICKY
     }
 
-    override fun onBind(intent: Intent?): IBinder? = null
+    override fun onResult(h: String?) {
+        val t = try { JSONObject(h ?: "").optString("text", "").lowercase() } catch (_: Exception) { "" }
+        if (t.isBlank()) return
+        if (listenOnce || t.contains("navi")) {
+            listenOnce = false
+            speak(router.route(t.replace("navi", "").trim().ifBlank { t }))
+        }
+    }
+
+    override fun onFinalResult(h: String?) = onResult(h)
+    override fun onPartialResult(h: String?) {}
+    override fun onError(e: Exception?) { Log.e("NaviBYD", "Vosk erro", e) }
+    override fun onTimeout() {}
+    override fun onInit(s: Int) { if (s == TextToSpeech.SUCCESS) tts?.language = Locale("pt", "BR") }
+    private fun speak(m: String) { tts?.speak(m, TextToSpeech.QUEUE_FLUSH, null, "navi_tts") }
+    override fun onDestroy() { speech?.stop(); speech?.shutdown(); model?.close(); tts?.shutdown(); super.onDestroy() }
+    override fun onBind(i: Intent?): IBinder? = null
 }
