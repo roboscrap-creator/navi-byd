@@ -79,7 +79,7 @@ class BydVehicleController(private val context: Context) {
     private fun sendByd(dev: Int, feat: Int, v: Int): Boolean {
         return try {
             val sm = Class.forName("android.os.ServiceManager")
-            if (sm.getMethod("getService", String::class.java).invoke(null, "BYD_AUTO_SERVICE") == null) return false
+            if (sm.getMethod("getService", String::class.java).invoke(null, "autoservice") == null) return false
             // Tenta broadcast privilegiado via Shizuku caso ativo
             if (ShizukuBridge.hasPermission()) {
                 val cmd = "am broadcast -a com.navi.byd.ACTION_BYD_FEATURE_SET --ei deviceType $dev --ei featureId $feat --ei value $v"
@@ -133,8 +133,8 @@ class BydVehicleController(private val context: Context) {
         if (!ShizukuBridge.hasPermission()) {
             return "ERRO: Shizuku sem permissao ou inativo. Abra o Shizuku e autorize o Navi."
         }
-        val (_, services) = ShizukuBridge.exec("service list | grep -iE 'byd|auto|car|vehicle' | head -n 40")
-        val (_, pkgs) = ShizukuBridge.exec("pm list packages | grep -i byd | head -n 40")
+        val (_, services) = ShizukuBridge.exec("dumpsys autoservice | head -n 40")
+        val (_, pkgs) = ShizukuBridge.exec("dumpsys package com.byd.carsettings | grep -iE 'action|receiver|service' | head -n 30")
         val (_, prop) = ShizukuBridge.exec("getprop | grep -iE 'byd|dilink|version' | head -n 20")
         val report = buildString {
             appendLine("=== DIAGNOSTICO SONG PLUS (DiLink) ===")
