@@ -14,12 +14,8 @@ import android.widget.TextView
 import android.widget.Toast
 import com.navi.byd.byd.ShizukuBridge
 import android.view.Gravity
-import android.widget.Button
 import android.widget.EditText
 import android.widget.GridLayout
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
 import com.navi.byd.service.WakeWordService
 import com.navi.byd.voice.VoiceRouter
 
@@ -151,6 +147,7 @@ class MainActivity : Activity() {
         val scroll = ScrollView(this).apply { addView(root) }
         setContentView(scroll)
         ShizukuBridge.checkAndGuide(this)
+        com.navi.byd.update.AppUpdater.check(this)
 
         try {
             val rootView = findViewById<android.view.ViewGroup>(android.R.id.content)
