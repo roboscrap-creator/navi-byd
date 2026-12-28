@@ -6,6 +6,12 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import android.app.AlertDialog
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
 import com.navi.byd.byd.ShizukuBridge
 import android.view.Gravity
 import android.widget.Button
@@ -145,6 +151,35 @@ class MainActivity : Activity() {
         val scroll = ScrollView(this).apply { addView(root) }
         setContentView(scroll)
         ShizukuBridge.checkAndGuide(this)
+
+        try {
+            val rootView = findViewById<android.view.ViewGroup>(android.R.id.content)
+            val btnDiag = Button(this).apply {
+                text = "🔍 Diagnosticar BYD (Song Plus)"
+                setOnClickListener {
+                    val res = com.navi.byd.byd.BydVehicleController(this@MainActivity).runBydDiagnostics()
+                    val tv = TextView(this@MainActivity).apply {
+                        text = res
+                        setPadding(32, 24, 32, 24)
+                        textSize = 13f
+                    }
+                    AlertDialog.Builder(this@MainActivity)
+                        .setTitle("Diagnóstico DiLink")
+                        .setView(ScrollView(this@MainActivity).apply { addView(tv) })
+                        .setPositiveButton("OK", null)
+                        .show()
+                }
+            }
+            val lp = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = android.view.Gravity.BOTTOM or android.view.Gravity.END
+                setMargins(24, 24, 24, 24)
+            }
+            rootView.addView(btnDiag, lp)
+        } catch (_: Exception) {}
+
     }
 
     private fun cardBg(fillHex: String, strokeHex: String) = GradientDrawable().apply {

@@ -128,4 +128,28 @@ class BydVehicleController(private val context: Context) {
         cmd.contains("ativar som") || cmd.contains("desmutar") -> executeOption("audio.mediaMute", "unmute").message
         else -> "Mídia/Rádio BYD: '$cmd' encaminhado."
     }
+
+    fun runBydDiagnostics(): String {
+        if (!ShizukuBridge.hasPermission()) {
+            return "ERRO: Shizuku sem permissao ou inativo. Abra o Shizuku e autorize o Navi."
+        }
+        val (_, services) = ShizukuBridge.exec("service list | grep -iE 'byd|auto|car|vehicle' | head -n 40")
+        val (_, pkgs) = ShizukuBridge.exec("pm list packages | grep -i byd | head -n 40")
+        val (_, prop) = ShizukuBridge.exec("getprop | grep -iE 'byd|dilink|version' | head -n 20")
+        val report = buildString {
+            appendLine("=== DIAGNOSTICO SONG PLUS (DiLink) ===")
+            appendLine("[SHIZUKU] Ativo e Autorizado: SIM")
+            appendLine("\n--- SERVICOS NATIVOS ---")
+            appendLine(services.ifBlank { "(nenhum encontrado)" })
+            appendLine("\n--- PACOTES BYD ---")
+            appendLine(pkgs.ifBlank { "(nenhum encontrado)" })
+            appendLine("\n--- PROPRIEDADES ---")
+            appendLine(prop.ifBlank { "(nenhuma)" })
+        }
+        try {
+            java.io.File("/sdcard/Download/diagnostico_byd.txt").writeText(report)
+        } catch (_: Exception) {}
+        return report
+    }
+
 }
