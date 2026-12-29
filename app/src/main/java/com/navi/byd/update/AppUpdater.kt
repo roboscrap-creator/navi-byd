@@ -69,4 +69,32 @@ object AppUpdater {
         } catch (_: Exception) {}
         false
     }
+
+    fun check(context: Context) {
+        Thread {
+            val latest = checkLatestRelease() ?: return@Thread
+            val (tag, apkUrl) = latest
+            val currentVersion = try {
+                val pInfo = context.packageManager.getPackageInfo(context.packageName, 0)
+                pInfo.versionName ?: ""
+            } catch (_: Exception) {
+                ""
+            }
+            val cleanTag = tag.removePrefix("v").trim()
+            if (cleanTag.isNotEmpty() && cleanTag != currentVersion) {
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    try {
+                        android.app.AlertDialog.Builder(context)
+                            .setTitle("Atualização disponível ($tag)")
+                            .setMessage("Uma nova versão do Navi BYD está disponível. Deseja baixar e instalar agora?")
+                            .setPositiveButton("Atualizar") { _, _ ->
+                                Thread { downloadAndInstall(context, apkUrl) }.start()
+                            }
+                            .setNegativeButton("Depois", null)
+                            .show()
+                    } catch (_: Exception) {}
+                }
+            }
+        }.start()
+    }
 }
