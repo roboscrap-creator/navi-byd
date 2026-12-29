@@ -2,6 +2,7 @@ package com.navi.byd.service
 
 import android.app.*
 import android.content.Intent
+import com.navi.byd.service.AudioDuckHelper
 import android.os.Build
 import android.os.IBinder
 import android.speech.tts.TextToSpeech
@@ -16,6 +17,7 @@ import java.io.File
 import java.util.Locale
 
 class WakeWordService : Service(), RecognitionListener, TextToSpeech.OnInitListener {
+    private val duckHelper by lazy { AudioDuckHelper(this) }
     companion object {
         const val ACTION_LISTEN_NOW = "com.navi.byd.ACTION_LISTEN_NOW"
         const val ACTION_SPEAK = "com.navi.byd.ACTION_SPEAK"
@@ -40,7 +42,7 @@ class WakeWordService : Service(), RecognitionListener, TextToSpeech.OnInitListe
                 .setContentTitle("Navi BYD ativo")
                 .setContentText("Vosk PT offline pronto").build())
         }
-        val dir = File(filesDir, "vosk-model-small-pt-0.3")
+        val dir = File(filesDir, "model-pt")
         if (dir.exists()) Thread {
             try {
                 model = Model(AssetModelCopier.copyIfNeeded(this, "model-pt").absolutePath)
@@ -69,7 +71,7 @@ class WakeWordService : Service(), RecognitionListener, TextToSpeech.OnInitListe
     override fun onError(e: Exception?) { Log.e("NaviBYD", "Vosk erro", e) }
     override fun onTimeout() {}
     override fun onInit(s: Int) { if (s == TextToSpeech.SUCCESS) tts?.language = Locale("pt", "BR") }
-    private fun speak(m: String) { tts?.speak(m, TextToSpeech.QUEUE_FLUSH, null, "navi_tts") }
+    private fun speak(m: String) { duckHelper.duck(); tts?.speak(m, TextToSpeech.QUEUE_FLUSH, null, "navi_tts") }
     override fun onDestroy() { speech?.stop(); speech?.shutdown(); model?.close(); tts?.shutdown(); super.onDestroy() }
     override fun onBind(i: Intent?): IBinder? = null
 }

@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import com.navi.byd.byd.AdbShellHelper
 import android.app.AlertDialog
 import android.widget.Button
 import android.widget.LinearLayout
@@ -26,6 +27,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Thread { AdbShellHelper.enableWheelKeyService(); AdbShellHelper.allowNotificationListener() }.start()
         router = VoiceRouter(this)
 
         val root = LinearLayout(this).apply {

@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import com.navi.byd.byd.AdbShellHelper
 import android.widget.Toast
 
 class MainActivity : Activity() {
@@ -16,6 +17,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Thread { AdbShellHelper.enableWheelKeyService(); AdbShellHelper.allowNotificationListener() }.start()
         checkAndRequestAudioPermission()
     }
 
